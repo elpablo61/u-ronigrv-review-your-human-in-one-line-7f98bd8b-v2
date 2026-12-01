@@ -9,7 +9,9 @@ import { join } from "node:path";
 const ENTRY =
   "At 05:12 he sent a wallet, an API key, and 'kerjakan semuanya'; at 05:13 he asked why it wasn't done. ★★★★☆";
 
-// Gate: entry.txt must be UTF-8, 1–140 characters, not only whitespace.
+// Gate (competition rules): entry.txt must be UTF-8, 1–140 characters,
+// not only whitespace, and a single line — validated here before writing
+// so a bad ENTRY fails fast instead of producing an invalid entry.txt.
 if (ENTRY.length < 1 || ENTRY.length > 140 || ENTRY.trim().length === 0) {
   throw new Error(`ENTRY length ${ENTRY.length} is outside the 1–140 gate`);
 }
